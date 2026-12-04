@@ -1,0 +1,127 @@
+sections:
+  - hero
+  - command-box
+  - cards
+  - metrics
+  - faq
+  - cta
+
+hero:
+  eyebrow: GaussDB · openGauss · Oracle · Hive
+  title_lines:
+    - Score SQL and stored
+    - procedure complexity.
+  desc: >
+    SP Complexity Evaluator is a Spring Boot REST service that parses SQL and
+    stored-procedure source, extracts AST-level complexity metrics, and scores
+    them per dialect — Oracle, Gauss, and Hive.
+  note: Java 17 · Spring Boot 3.2.6 · built and run from source, no CI.
+  actions:
+    - label: Get started
+      url: docs/
+      icon: fa-solid fa-book-open
+      style: primary
+    - label: API reference
+      url: docs/api-reference/
+      icon: fa-solid fa-code
+      style: ghost
+
+command-box:
+  eyebrow: One call
+  title: Evaluate a SQL statement in one curl
+  code: |
+    curl -X POST http://localhost:8080/api/complexity/sql \
+      -H 'Content-Type: application/json' \
+      -d '{"sql": "SELECT * FROM orders o JOIN customers c ON o.cid = c.id", "dialect": "Oracle"}'
+  lang: bash
+  note: Upload stored procedures and whole ZIP batches through the /api/complexity/*/upload endpoints.
+
+cards:
+  eyebrow: What it measures
+  title: Parse once, score per dialect
+  columns: 3
+  link_label: Read the guide
+  items:
+    - name: Complexity metrics
+      icon: fa-solid fa-gauge-high
+      meta: AST-derived counts
+      desc: Tables, joins, subqueries, loops and nesting — extracted by per-dialect parsers, weighted by per-dialect evaluators.
+      url: docs/getting-started/
+    - name: Three dialects
+      icon: fa-solid fa-language
+      meta: Oracle · Gauss · Hive
+      desc: Each dialect ships its own SqlParser, StoredProcedureParser, and ComplexityEvaluator weight table.
+      url: docs/architecture/
+    - name: Batch evaluation
+      icon: fa-solid fa-box-archive
+      meta: multipart upload · ZIP
+      desc: Evaluate a stored-procedure file or a ZIP of SQL files; get JSON or Excel-oriented output.
+      url: docs/api-reference/
+    - name: Package bodies
+      icon: fa-solid fa-cubes
+      meta: per-member metrics
+      desc: Upload a package body and get ComplexityMetricsCollection — one score set per package member.
+      url: docs/api-reference/
+    - name: Feedback loop
+      icon: fa-solid fa-comment-dots
+      meta: /api/feedback
+      desc: Collect feedback with attached files; review entries in the bundled feedback-viewer page.
+      url: docs/api-reference/
+    - name: Web UI
+      icon: fa-solid fa-display
+      meta: static pages
+      desc: A browser UI at / for evaluation and /feedback-viewer.html for feedback — served from the same jar.
+      url: docs/getting-started/
+
+metrics:
+  eyebrow: Count it yourself
+  title: Surfaces in the current release
+  desc: Every number is checkable against the repository of SP-Complexity-Evaluator 1.3-SNAPSHOT.
+  columns: 4
+  items:
+    - value: "6"
+      label: Complexity endpoints
+      desc: under /api/complexity — SQL, SP, uploads, batch
+      icon: fa-solid fa-code
+    - value: "3"
+      label: SQL dialects
+      desc: Oracle (default), Gauss, Hive
+      icon: fa-solid fa-language
+    - value: "4"
+      label: Feedback endpoints
+      desc: submit, list, file read, download
+      icon: fa-solid fa-comment-dots
+    - value: "2"
+      label: Web pages
+      desc: evaluation UI + feedback viewer
+      icon: fa-solid fa-display
+
+faq:
+  eyebrow: Questions
+  title: Before you start
+  items:
+    - question: Does it need a database?
+      answer: >
+        No. It parses source code locally — nothing connects to GaussDB or
+        Oracle; dialect support is parsing and weighting only.
+      open: true
+    - question: Which dialect should I pick?
+      answer: >
+        Oracle is the default and the reference weight table. Use Gauss for
+        GaussDB/openGauss syntax and Hive for Hive-specific constructs such
+        as LATERAL VIEW and window functions.
+    - question: Is there CI?
+      answer: >
+        No — .github/workflows does not exist in this repository. Run
+        `./mvnw clean package` locally; that is the full gate.
+    - question: Can I try it without curl?
+      answer: >
+        Yes — after `java -jar` the root URL serves a static evaluation UI,
+        and /feedback-viewer.html serves the feedback viewer.
+
+cta:
+  title: Start from the getting-started guide.
+  desc: Build the jar, POST your first SQL, and read the score.
+  label: Read the docs
+  url: docs/
+  style: primary
