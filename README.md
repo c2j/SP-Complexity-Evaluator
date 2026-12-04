@@ -2,6 +2,8 @@
 
 一个用于评估SQL语句和存储过程复杂度的服务，初始支持Oracle数据库方言，并可扩展到其他数据库方言。
 
+📄 文档站点：https://c2j.github.io/SP-Complexity-Evaluator/（含离线包 SP-Complexity-Evaluator-docs-offline.zip 下载）
+
 ## 概述
 
 该服务基于各种指标分析SQL语句和存储过程，以确定其复杂度：

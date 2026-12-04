@@ -1,0 +1,126 @@
+sections:
+  - hero
+  - command-box
+  - cards
+  - metrics
+  - faq
+  - cta
+
+hero:
+  eyebrow: GaussDB · openGauss · Oracle · Hive
+  title_lines:
+    - 评估 SQL 与存储过程
+    - 的复杂度。
+  desc: >
+    SP Complexity Evaluator 是一个 Spring Boot REST 服务:解析 SQL 与
+    存储过程源码,提取 AST 级复杂度指标,并按方言打分——支持
+    Oracle、Gauss、Hive。
+  note: Java 17 · Spring Boot 3.2.6 · 源码构建运行,无 CI。
+  actions:
+    - label: 快速上手
+      url: zh/docs/
+      icon: fa-solid fa-book-open
+      style: primary
+    - label: API 参考
+      url: zh/docs/api-reference/
+      icon: fa-solid fa-code
+      style: ghost
+
+command-box:
+  eyebrow: 一次调用
+  title: 一条 curl 评估一条 SQL
+  code: |
+    curl -X POST http://localhost:8080/api/complexity/sql \
+      -H 'Content-Type: application/json' \
+      -d '{"sql": "SELECT * FROM orders o JOIN customers c ON o.cid = c.id", "dialect": "Oracle"}'
+  lang: bash
+  note: 存储过程文件与整包 ZIP 可通过 /api/complexity/*/upload 端点上传评估。
+
+cards:
+  eyebrow: 度量内容
+  title: 解析一次,按方言评分
+  columns: 3
+  link_label: 阅读指南
+  items:
+    - name: 复杂度指标
+      icon: fa-solid fa-gauge-high
+      meta: AST 提取的计数
+      desc: 表、连接、子查询、循环与嵌套——由各方言 parser 提取,由各方言 evaluator 加权。
+      url: zh/docs/getting-started/
+    - name: 三种方言
+      icon: fa-solid fa-language
+      meta: Oracle · Gauss · Hive
+      desc: 每种方言自带 SqlParser、StoredProcedureParser 与 ComplexityEvaluator 权重表。
+      url: zh/docs/architecture/
+    - name: 批量评估
+      icon: fa-solid fa-box-archive
+      meta: multipart 上传 · ZIP
+      desc: 评估存储过程文件或内含 SQL 文件的 ZIP;输出 JSON 或面向 Excel 的结果。
+      url: zh/docs/api-reference/
+    - name: 包体评估
+      icon: fa-solid fa-cubes
+      meta: 按成员返回指标
+      desc: 上传包体后得到 ComplexityMetricsCollection——每个包成员一组评分。
+      url: zh/docs/api-reference/
+    - name: 反馈闭环
+      icon: fa-solid fa-comment-dots
+      meta: /api/feedback
+      desc: 提交带附件的反馈;在内置的 feedback-viewer 页面中查看条目。
+      url: zh/docs/api-reference/
+    - name: Web 界面
+      icon: fa-solid fa-display
+      meta: 静态页面
+      desc: 根路径提供评估 UI,/feedback-viewer.html 提供反馈查看页——与 jar 同包发布。
+      url: zh/docs/getting-started/
+
+metrics:
+  eyebrow: 自己数一遍
+  title: 当前版本的接口规模
+  desc: 每个数字都能对照 SP-Complexity-Evaluator 1.3-SNAPSHOT 的仓库核实。
+  columns: 4
+  items:
+    - value: "6"
+      label: 复杂度端点
+      desc: 位于 /api/complexity——SQL、存储过程、上传、批量
+      icon: fa-solid fa-code
+    - value: "3"
+      label: SQL 方言
+      desc: Oracle(默认)、Gauss、Hive
+      icon: fa-solid fa-language
+    - value: "4"
+      label: 反馈端点
+      desc: 提交、列表、文件读取、下载
+      icon: fa-solid fa-comment-dots
+    - value: "2"
+      label: Web 页面
+      desc: 评估 UI + 反馈查看器
+      icon: fa-solid fa-display
+
+faq:
+  eyebrow: 常见问题
+  title: 开始之前
+  items:
+    - question: 需要数据库吗?
+      answer: >
+        不需要。它在本地解析源码——不连接 GaussDB 或 Oracle;
+        方言支持仅限解析与权重。
+      open: true
+    - question: 该选哪个方言?
+      answer: >
+        Oracle 是默认值,也是参考权重表。GaussDB/openGauss 语法用 Gauss;
+        LATERAL VIEW、窗口函数等 Hive 特有语法用 Hive。
+    - question: 有 CI 吗?
+      answer: >
+        没有——本仓库不存在 .github/workflows。本地跑
+        `./mvnw clean package` 就是完整门禁。
+    - question: 不用 curl 也能试吗?
+      answer: >
+        可以——`java -jar` 之后根路径提供静态评估 UI,
+        /feedback-viewer.html 提供反馈查看页。
+
+cta:
+  title: 从快速上手指南开始。
+  desc: 构建 jar、提交第一条 SQL、读出评分。
+  label: 阅读文档
+  url: zh/docs/
+  style: primary
